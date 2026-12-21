@@ -31,7 +31,7 @@
   <!-- 메인 탭 네비게이션 -->
   <nav class="tab-nav">
     <button type="button" class="tab-btn active" data-tab="conti" onclick="switchTab('conti')">이번 주</button>
-    <button type="button" class="tab-btn" data-tab="archive" onclick="switchTab('archive')">찬양 찾기</button>
+    <button type="button" class="tab-btn" data-tab="archive" onclick="switchTab('archive')">아카이브</button>
     <button type="button" class="tab-btn" data-tab="notice" onclick="switchTab('notice')">공지·소식</button>
     <button type="button" class="tab-btn member-only" data-tab="members" onclick="switchTab('members')">SHIFT 명단</button>
     <button type="button" class="tab-btn member-only" data-tab="feedback" onclick="switchTab('feedback')">익명의견함</button>
@@ -40,7 +40,7 @@
 
   <!-- 메인 콘텐츠 컨테이너 -->
   <main class="container">
-    <!-- 1. 이번 주 콘티 (통합 단일 카드) -->
+    <!-- 1. 이번 주 콘티 (통합 단일 카드 + 표 형식 라인업) -->
     <section id="tab-conti" class="tab-content active">
       <div class="card conti-unified-card">
         <div class="card-header">
@@ -65,44 +65,53 @@
           </div>
         </div>
 
-        <!-- 하단: 링크 버튼 (이지 버전은 음원만, 하드 버전은 악보/모니터링 전체) -->
+        <!-- 하단: 링크 버튼 -->
         <div class="link-bar">
           <a id="btnYoutube" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary disabled">🎧 음원 재생</a>
           <a id="btnSheet" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary member-only disabled">📑 콘티 악보(PDF)</a>
           <a id="btnMonitoring" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary member-only disabled">🎛 모니터링</a>
         </div>
 
-        <!-- 통합 하단: 컴팩트 라인업 요약 -->
-        <div class="lineup-compact">
+        <!-- 통합 하단: 3개 그룹 표 형식 라인업 -->
+        <div class="lineup-table-wrap">
           <h3 class="sub-label">라인업</h3>
-          <div id="viewLineupCompact" class="lineup-chips">
-            <!-- JS에서 태그 형태로 2~3줄 압축 렌더링 -->
-          </div>
+          <table class="lineup-table">
+            <tbody id="viewLineupTableBody">
+              <!-- JS에서 3개 그룹(인도·보컬 / 세션 / 방송·미디어)으로 렌더링 -->
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- 2. 아카이브 (찬양 찾기) -->
+    <!-- 2. 아카이브 (찬양 검색 / 섬김이 내역 분리 + 월별 그룹핑 + 특별찬양 통합) -->
     <section id="tab-archive" class="tab-content">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">찬양 찾기 · 아카이브</h2>
+          <h2 class="card-title">아카이브</h2>
           <button type="button" class="btn btn-sm btn-primary member-only" onclick="openUploadModal()">➕ 콘티/결단 업로드</button>
         </div>
 
-        <!-- 검색 & 필터 영역 -->
+        <!-- 아카이브 서브탭 -->
+        <div class="subtab-bar">
+          <button type="button" class="btn btn-sm btn-primary" id="btnSubArchiveConti" onclick="switchArchiveSubTab('conti')">찬양 검색</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="btnSubArchiveLineup" onclick="switchArchiveSubTab('lineup')">섬김이 내역</button>
+        </div>
+
+        <!-- 검색 & 월별/인도자 필터 영역 -->
         <div class="filter-bar">
-          <input type="text" id="archiveSearchInput" class="input" placeholder="곡명, 인도자, 예배명, 라인업 검색..." oninput="renderArchive()" />
+          <input type="text" id="archiveSearchInput" class="input" placeholder="곡명, 예배명, 인도자, 세션/방송 이름 검색..." oninput="renderArchive()" />
           <div class="filter-row">
-            <div id="yearChipContainer" class="chip-scroll">
-              <button type="button" class="chip active" onclick="setYearFilter('all', this)">전체</button>
-            </div>
+            <select id="monthFilterSelect" class="select" onchange="renderArchive()">
+              <option value="all">전체 월 보기</option>
+            </select>
             <select id="leaderFilterSelect" class="select" onchange="renderArchive()">
               <option value="all">전체 인도자</option>
             </select>
           </div>
         </div>
 
+        <!-- 월별 그룹 리스트 -->
         <div id="archiveList" class="archive-list">
           <div class="empty-state">데이터를 불러오는 중입니다...</div>
         </div>
@@ -121,24 +130,25 @@
       </div>
 
       <div id="noticeUpdateList" class="stack-list member-only" style="display: none;">
-        <!-- 고정 양식 예시 -->
         <article class="card update-note-card">
           <div class="update-note-header">
-            <strong>[v3.0.0] 2026.12.27</strong>
-            <span class="update-summary">한 줄 요약: 이지/하드 모드 분리 및 UI 전면 개편</span>
+            <strong>[v3.0.0] 2026.12.21</strong>
+            <span class="update-summary">한 줄 요약: 이지/하드 모드 분리, 통합 라인업 표, 월별 아카이브 및 명단 카드 개편</span>
           </div>
           <div class="update-section">
             <h4>추가</h4>
             <ul>
               <li>아카이브 콘티+결단찬양 PDF 병합 및 구글 드라이브 자동 업로드 구조 도입</li>
-              <li>일반 청년용(이지 버전) 찬양 검색 모드 분리</li>
+              <li>아카이브 내 찬양 검색 / 섬김이 내역 서브탭 및 월별 필터 추가</li>
+              <li>일반 청년용(이지 버전)과 멤버용(하드 버전) 모드 분리</li>
             </ul>
           </div>
           <div class="update-section">
             <h4>개선</h4>
             <ul>
-              <li>이번 주 콘티와 라인업을 단일 카드로 통합해 첫 화면 가독성 개선</li>
-              <li>SHIFT 명단을 역할별 목록 중심으로 단순화</li>
+              <li>이번 주 콘티와 라인업을 단일 카드로 통합하고 3개 그룹 표 형식으로 정리</li>
+              <li>건반 1/2 명칭을 메인 건반/세션 건반으로 변경</li>
+              <li>SHIFT 명단을 좌측 팀 컬러 바가 적용된 개별 카드로 개편(객원 노란색, 관리자 검정색)</li>
             </ul>
           </div>
           <div class="update-section">
@@ -153,19 +163,26 @@
       </div>
     </section>
 
-    <!-- 4. SHIFT 명단 (역할별 단순 명단만) -->
+    <!-- 4. SHIFT 명단 (한 명씩 개별 카드 + 좌측 팀 컬러 바) -->
     <section id="tab-members" class="tab-content member-only">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">SHIFT 역할별 명단</h2>
+          <h2 class="card-title">SHIFT 명단</h2>
+          <div class="legend-row">
+            <span class="legend-dot dot-worship">예배·보컬</span>
+            <span class="legend-dot dot-session">세션</span>
+            <span class="legend-dot dot-media">방송·미디어</span>
+            <span class="legend-dot dot-guest">객원</span>
+            <span class="legend-dot dot-admin">관리자</span>
+          </div>
         </div>
-        <div id="membersRoleGrid" class="role-grid">
+        <div id="membersCardGrid" class="members-card-grid">
           <div class="empty-state">명단을 불러오는 중입니다...</div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 익명의견함 (현행 유지) -->
+    <!-- 5. 익명의견함 -->
     <section id="tab-feedback" class="tab-content member-only">
       <div class="card">
         <h2 class="card-title" style="margin-bottom: 10px;">익명의견함</h2>
@@ -176,7 +193,7 @@
       </div>
     </section>
 
-    <!-- 6. SHIFT 놀이터 (포춘쿠키, SHS 취향표 제거) -->
+    <!-- 6. SHIFT 놀이터 -->
     <section id="tab-playground" class="tab-content member-only">
       <div class="card">
         <h2 class="card-title">SHIFT 놀이터</h2>
@@ -191,7 +208,7 @@
     <div class="muted" style="margin-top: 4px; font-size: 0.75rem;">v3.0.0</div>
   </footer>
 
-  <!-- 모달 1: 멤버 로그인 (이지 -> 하드 전환) -->
+  <!-- 모달 1: 멤버 로그인 -->
   <div id="authModal" class="modal-overlay" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
@@ -209,7 +226,7 @@
     </div>
   </div>
 
-  <!-- 모달 2: 콘티 PDF + 결단찬양 이미지 업로드/병합 (멤버 전용) -->
+  <!-- 모달 2: 콘티 PDF + 결단찬양 이미지 업로드/병합 -->
   <div id="uploadModal" class="modal-overlay" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
