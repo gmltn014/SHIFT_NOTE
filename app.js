@@ -3,10 +3,10 @@
    ========================================================================== */
 
 // ⚙️ 설정 영역 (기존 값으로 교체하세요)
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://kglqxpusinxqttunkyld.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtnbHF4cHVzaW54cXR0dW5reWxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3NDkzOTEsImV4cCI6MjEwNjMyNTM5MX0.BfGG15jXhFzOJGW0NonWDFgc2LBrK-zMCQYUuulrXSQ';
 const MEMBER_PASSCODE = 'SHIFT2027'; // 하드 버전(멤버) 진입용 패스코드
-const GAS_UPLOAD_URL = ''; // 구글 드라이브 저장용 Apps Script 웹 앱 URL
+const GAS_UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbwGcd0ZCNVTPjS-9ugT7m7rd2zQOJa3tSu5ffbwWhHgUSIEG6FiIlwl5JgaHMgTmKzc/exec'; // 구글 드라이브 저장용 Apps Script 웹 앱 URL
 
 const supabaseClient = (window.supabase && SUPABASE_URL.startsWith('http'))
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
